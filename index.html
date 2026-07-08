@@ -160,11 +160,7 @@
 
   <div class="card">
     <label for="url">YouTube URL</label>
-    <div class="url-row">
-      <input type="url" id="url" inputmode="url" placeholder="https://youtu.be/..." autocomplete="off" spellcheck="false">
-      <button class="btn-ghost" id="paste" title="貼り付け">貼付</button>
-    </div>
-    <div class="status" id="status"></div>
+    <input type="url" id="url" inputmode="url" placeholder="https://youtu.be/..." autocomplete="off" spellcheck="false" style="width:100%">
   </div>
 
   <div class="card">
@@ -188,7 +184,6 @@
   const $url   = document.getElementById('url');
   const $text  = document.getElementById('text');
   const $status= document.getElementById('status');
-  const $paste = document.getElementById('paste');
   const $post  = document.getElementById('post');
   const $copy  = document.getElementById('copy');
 
@@ -197,6 +192,7 @@
   let fetchSeq     = 0;
 
   function setStatus(msg, kind) {
+    if (!$status) return;
     $status.textContent = msg || '';
     $status.className = 'status' + (kind ? ' ' + kind : '');
   }
@@ -286,17 +282,6 @@
   });
   $url.addEventListener('paste', () => {
     setTimeout(() => handleUrl($url.value), 0);
-  });
-
-  $paste.addEventListener('click', async () => {
-    try {
-      const t = await navigator.clipboard.readText();
-      if (t) { $url.value = t; handleUrl(t); }
-      else setStatus('クリップボードが空です', 'err');
-    } catch {
-      setStatus('貼り付けできません。手動で貼り付けてください', 'err');
-      $url.focus();
-    }
   });
 
   $post.addEventListener('click', () => {
